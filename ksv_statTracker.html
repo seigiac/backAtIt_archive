@@ -14,8 +14,8 @@
 --fs-eyebrow:11px;--ls-eyebrow:.07em;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:var(--font);font-size:var(--fs-body-m);color:var(--text);background:var(--bg);min-height:100vh;padding-bottom:40px}
-.app{padding:40px;max-width:680px;margin:0 auto}
+body{font-family:var(--font);font-size:var(--fs-body-m);color:var(--text);background:var(--bg);min-height:100vh;padding-bottom:40px;overflow-x:hidden}
+.app{padding:16px;max-width:680px;margin:0 auto;overflow-x:clip}
 .hidden{display:none!important}
 
 /* Setup */
@@ -32,7 +32,7 @@ body{font-family:var(--font);font-size:var(--fs-body-m);color:var(--text);backgr
 .pick-opp:active{background:#4a1a0a}
 
 /* Scoreboard */
-.scoreboard{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-bottom:40px}
+.scoreboard{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-bottom:16px}
 .score-side{background:var(--bg2);border-radius:var(--radius-lg);padding:10px 12px;text-align:center}
 .score-side .team-name{font-size:var(--fs-body-xs);color:var(--text2);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .score-side .score-num{font-size:var(--fs-h1);font-weight:500;line-height:1}
@@ -77,7 +77,7 @@ body{font-family:var(--font);font-size:var(--fs-body-m);color:var(--text);backgr
 /* Advanced stats */
 .adv-section{margin-bottom:40px}
 .adv-section-label{font-size:var(--fs-eyebrow);font-weight:500;text-transform:uppercase;letter-spacing:var(--ls-eyebrow);color:var(--text2);margin-bottom:6px}
-.adv-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.adv-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0;overflow:hidden}
 .adv-col-label{font-size:var(--fs-eyebrow);font-weight:500;text-transform:uppercase;letter-spacing:var(--ls-eyebrow);padding:4px 0 6px;border-bottom:1.5px solid #378ADD;margin-bottom:8px;color:#7EB8FF}
 .adv-col-label.opp{border-color:#D85A30;color:#FF9A7E}
 .adv-stat{margin-bottom:8px}
@@ -92,8 +92,8 @@ body{font-family:var(--font);font-size:var(--fs-body-m);color:var(--text);backgr
 .vis-main-label{font-size:var(--fs-eyebrow);font-weight:500;text-transform:uppercase;letter-spacing:var(--ls-eyebrow);color:var(--text2);margin-bottom:8px;margin-top:4px}
 .vis-sub-label{font-size:var(--fs-eyebrow);font-weight:500;text-transform:uppercase;letter-spacing:var(--ls-eyebrow);color:var(--text2);margin-bottom:7px}
 .vis-divider{border:none;border-top:0.5px solid var(--border2);margin:40px 0}
-.comp-vis-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.vis-comp-err-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.comp-vis-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0;overflow:hidden}
+.vis-comp-err-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;min-width:0;overflow:hidden}
 .comp-col-head{font-size:var(--fs-eyebrow);font-weight:500;text-transform:uppercase;letter-spacing:var(--ls-eyebrow);padding-bottom:5px;margin-bottom:7px}
 .comp-col-head.my{border-bottom:1.5px solid #378ADD;color:#7EB8FF}
 .comp-col-head.opp{border-bottom:1.5px solid #D85A30;color:#FF9A7E}
@@ -108,7 +108,7 @@ body{font-family:var(--font);font-size:var(--fs-body-m);color:var(--text);backgr
 .run-tl-label{font-size:var(--fs-body-s);font-weight:500;margin-bottom:5px}
 .run-tl-label.my{color:#7EB8FF}
 .run-tl-label.opp{color:#FF9A7E}
-.run-tl-grid{display:flex;flex-wrap:wrap;gap:3px}
+.run-tl-grid{display:flex;flex-wrap:wrap;gap:3px;overflow:hidden}
 .rtl-cell{width:20px;height:20px;border-radius:3px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;line-height:1}
 .rtl-cell.pt-my{background:#378ADD;color:#fff}
 .rtl-cell.pt-opp{background:#D85A30;color:#fff}
@@ -136,7 +136,7 @@ body{font-family:var(--font);font-size:var(--fs-body-m);color:var(--text);backgr
 .donut2-leg-lbl{flex:1;color:var(--text2);font-size:var(--fs-body-xs)}
 .donut2-leg-val{font-weight:500;color:var(--text);font-size:var(--fs-body-xs)}
 /* Error breakdown butterfly chart */
-.err-butterfly{width:100%}
+.err-butterfly{width:100%;min-width:0;overflow:hidden}
 .err-bf-header{display:grid;grid-template-columns:1fr 90px 1fr;gap:4px;margin-bottom:4px}
 .err-bf-head-left{font-size:var(--fs-eyebrow);font-weight:500;text-transform:uppercase;letter-spacing:var(--ls-eyebrow);color:#7EB8FF;text-align:right}
 .err-bf-head-center{font-size:var(--fs-eyebrow);color:var(--text3);text-align:center}
@@ -152,6 +152,31 @@ body{font-family:var(--font);font-size:var(--fs-body-m);color:var(--text);backgr
 /* Full match card */
 .set-card.full-match-card{border-color:rgba(55,138,221,0.3);background:#0C2440}
 .set-card.full-match-card .set-card-num{color:#7EB8FF}
+
+/* Assessment card (set viewer = title + sentence; Full Match = collapsible table) */
+.assess-card{background:var(--bg2);border-radius:var(--radius-lg);border-left:4px solid var(--text3);padding:14px 16px;margin-bottom:8px}
+.assess-card.win{border-left-color:#4CAF6A}
+.assess-card.loss{border-left-color:#E24B4A}
+.assess-title{font-size:var(--fs-h3);font-weight:500;color:var(--text)}
+.assess-sent{font-size:var(--fs-body-s);color:var(--text2);margin-top:4px}
+details.assess-card>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+details.assess-card>summary::-webkit-details-marker{display:none}
+details.assess-card>summary::after{content:'▸';font-size:10px;color:var(--text3)}
+details.assess-card[open]>summary::after{content:'▾'}
+.assess-head,.assess-row{display:grid;grid-template-columns:34px 64px 1fr;gap:8px;align-items:baseline}
+.assess-head{margin-top:12px;padding-bottom:6px;font-size:var(--fs-eyebrow);font-weight:500;text-transform:uppercase;letter-spacing:var(--ls-eyebrow);color:var(--text3)}
+.assess-row{padding:10px 0;border-top:0.5px solid var(--border2)}
+.assess-row .as-set{font-size:var(--fs-body-m);color:var(--text2)}
+.assess-row .as-sc{font-size:var(--fs-body-m);color:var(--text2)}
+.assess-row .as-sc.win{color:#4CAF6A;font-weight:500}
+.assess-row .as-nm{font-size:var(--fs-body-m);font-weight:500;color:var(--text)}
+.assess-row .as-sn{font-size:var(--fs-body-s);color:var(--text2);margin-top:2px}
+.assess-ver{font-size:var(--fs-body-xs);color:var(--text2);opacity:.7;margin-top:8px}
+.flag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.flag-chip{font-size:var(--fs-body-xs);line-height:1.2;padding:4px 9px;border-radius:999px;border:0.5px solid var(--border2);color:var(--text2);background:transparent;white-space:nowrap}
+.flag-chip.rec{border-color:#E0A030;color:#E0A030}
+.flag-chip::before{content:'⚑ ';font-size:10px}
+.assess-row .flag-row{margin-top:6px}
 
 /* Actions */
 .actions{display:flex;gap:6px;margin-bottom:10px}
@@ -177,10 +202,14 @@ body{font-family:var(--font);font-size:var(--fs-body-m);color:var(--text);backgr
 
 /* ── Viewer ── */
 .viewer-back{display:flex;align-items:center;gap:4px;font-size:var(--fs-body-m);color:#7EB8FF;cursor:pointer;background:none;border:none;padding:0;margin-bottom:12px;font-family:var(--font)}
-#viewer-body{display:grid;grid-template-columns:1fr;gap:24px}
+#viewer-body{display:grid;grid-template-columns:1fr;gap:24px;min-width:0}
+#viewer-left,#viewer-right,#viewer-vis-col{min-width:0;overflow:hidden}
+.viewer-cols>div,.viewer-adv-cols>div{min-width:0}
+.vis-comp-err-grid>div,.comp-vis-cols>div{min-width:0}
+.adv-cols>div{min-width:0}
 .viewer-title{font-size:var(--fs-h2);font-weight:500;margin-bottom:2px}
 .viewer-score-line{font-size:var(--fs-body-m);color:var(--text2);margin-bottom:14px;text-align:center}
-.viewer-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.viewer-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;min-width:0;overflow:hidden}
 .viewer-col-label{font-size:var(--fs-eyebrow);font-weight:500;text-transform:uppercase;letter-spacing:var(--ls-eyebrow);padding:4px 0 6px;margin-bottom:6px}
 .viewer-col-label.my{border-bottom:1.5px solid #378ADD;color:#7EB8FF}
 .viewer-col-label.opp{border-bottom:1.5px solid #D85A30;color:#FF9A7E}
@@ -195,7 +224,7 @@ body{font-family:var(--font);font-size:var(--fs-body-m);color:var(--text);backgr
 .viewer-row.vr-collapsible .vr-name::after{content:' ›';font-size:12px;color:var(--text3);transition:transform .2s}
 .viewer-row.vr-collapsible.expanded .vr-name::after{content:' ⌄'}
 .viewer-section-title{font-size:var(--fs-eyebrow);font-weight:500;text-transform:uppercase;letter-spacing:var(--ls-eyebrow);color:var(--text2);margin:12px 0 6px}
-.viewer-adv-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.viewer-adv-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;min-width:0;overflow:hidden}
 .viewer-adv-col{}
 .viewer-adv-stat{margin-bottom:8px}
 .viewer-adv-label{font-size:var(--fs-body-xs);color:var(--text2);margin-bottom:1px}
@@ -233,6 +262,10 @@ body{font-family:var(--font);font-size:var(--fs-body-m);color:var(--text);backgr
 .bt-adv-val.pct-opp{color:#FF9A7E}
 /* Centered STATS section title spanning both columns */
 .stats-section-title{font-size:var(--fs-eyebrow);font-weight:500;text-transform:uppercase;letter-spacing:var(--ls-eyebrow);color:var(--text2);text-align:center;margin-bottom:16px}
+/* Compact scoreboard inside sticky headers on mobile */
+.scoreboard-compact .score-num{font-size:28px!important}
+.scoreboard-compact .score-side{padding:6px 10px}
+.scoreboard-compact .scoreboard{margin-bottom:8px}
 /* ── Presentation screen ── */
 #screen-present{
   position:fixed;inset:0;z-index:500;
@@ -284,12 +317,36 @@ body{font-family:var(--font);font-size:var(--fs-body-m);color:var(--text);backgr
 #pres-mom-wrap{position:relative;width:100%}
 #pres-momentum{display:block;width:100%}
 /* ── end presentation ── */
-#tracker-sticky-header{position:sticky;top:0;z-index:100;background:var(--bg);padding:20px 0 12px;margin-bottom:40px;border-bottom:0.5px solid var(--border2)}
+#tracker-sticky-header{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--bg);padding:12px 16px 10px;border-bottom:0.5px solid var(--border2)}
+#tracker-body{padding-top:0} /* JS sets margin-top after measuring header */
 /* Viewer sticky header */
 .nav-arrow{background:var(--bg2);border:0.5px solid var(--border);color:var(--text2);border-radius:6px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;font-family:var(--font);flex-shrink:0;transition:opacity .15s}
 .nav-arrow:hover{color:var(--text);border-color:var(--text2)}
 .nav-arrow:disabled{opacity:0.25;cursor:default;pointer-events:none}
-#viewer-sticky-header{position:sticky;top:0;z-index:100;background:var(--bg);padding:20px 0 12px;margin-bottom:40px;border-bottom:0.5px solid var(--border2)}
+#viewer-sticky-header{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--bg);padding:10px 16px 10px;border-bottom:0.5px solid var(--border2)}
+#viewer-body{padding-top:0} /* JS sets margin-top after measuring header */
+/* ── Phone tracker: fit scores + tallies + serve runs + action row on one screen ── */
+@media(max-width:899px){
+  #tracker-sticky-header{position:sticky;top:0;left:auto;right:auto;z-index:100;margin:-16px -16px 10px;padding:8px 16px 6px}
+  #tracker-sticky-header .scoreboard{margin-bottom:0;gap:6px}
+  #tracker-sticky-header .score-side{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:8px;padding:6px 8px}
+  #tracker-sticky-header .team-name{flex:0 0 100%;margin-bottom:0;text-align:center}
+  #tracker-sticky-header .score-num{font-size:30px!important}
+  #tracker-sticky-header .serving-badge{margin-top:0;font-size:10px;padding:0 7px}
+  #tracker-sticky-header .run-indicator{margin-top:0;height:auto;font-size:11px}
+  #tracker-sticky-header .run-indicator:empty{display:none}
+  #tracker-sticky-header .vs{font-size:11px}
+  .cols{margin-bottom:12px}
+  .col-label{font-size:0;padding:0;height:0;border-bottom-width:3px;margin-bottom:6px}
+  .cat-btn{min-height:46px;padding:4px 10px;margin-bottom:4px}
+  .cat-btn.cat-sub,.cat-btn.cat-sub-opp{min-height:40px}
+  .cat-static{min-height:30px;padding:3px 10px;margin-bottom:4px}
+  .serve-section{margin-bottom:10px}
+  .serve-section-label{margin-bottom:2px}
+  .actions{margin-bottom:8px}
+  /* toast floats so it never pushes the buttons down */
+  #toast-area{position:fixed;left:16px;right:16px;bottom:12px;z-index:200;pointer-events:none}
+}
 @media(min-width:900px){
   :root{
     --fs-h1:56px;--fs-h2:32px;--fs-h3:24px;
@@ -297,7 +354,12 @@ body{font-family:var(--font);font-size:var(--fs-body-m);color:var(--text);backgr
     --fs-eyebrow:16px;--ls-eyebrow:1px;
   }
   body{padding-bottom:0}
-  .app{max-width:1400px;padding:40px}
+  .app{max-width:1400px;padding:40px;overflow-x:visible}
+  #tracker-sticky-header{position:sticky;top:0;left:auto;right:auto;padding:20px 40px 12px;margin:0 -40px 40px}
+  #viewer-sticky-header{position:sticky;top:0;left:auto;right:auto;padding:20px 40px 12px;margin:0 -40px 40px}
+  .scoreboard-compact .score-num{font-size:var(--fs-h1)!important}
+  .scoreboard-compact .score-side{padding:10px 12px}
+  .scoreboard{margin-bottom:40px}
   /* Landing page: extra space before "Who serves first?" */
   #inp-opp{margin-bottom:24px}
   #screen-setup{max-width:420px;margin:60px auto}
@@ -358,7 +420,7 @@ body{font-family:var(--font);font-size:var(--fs-body-m);color:var(--text);backgr
 <!-- ══════════════ Tracker ══════════════ -->
 <div id="screen-tracker" class="hidden">
   <div id="tracker-sticky-header">
-    <div class="scoreboard">
+    <div class="scoreboard scoreboard-compact">
       <div class="score-side" id="my-score-side">
         <div class="team-name" id="lbl-my">My Team</div>
         <div class="score-num" id="sc-my">0</div>
@@ -373,13 +435,11 @@ body{font-family:var(--font);font-size:var(--fs-body-m);color:var(--text);backgr
         <div class="run-indicator" id="run-opp"></div>
       </div>
     </div>
-    <div class="hint">Tap the scoring team's column &nbsp;·&nbsp; Hold 600ms to remove</div>
   </div>
 
   <div id="tracker-body">
 
   <!-- Centered STATS title spanning both columns -->
-  <div class="stats-section-title">Stats</div>
 
   <!-- Row 1: Stat buttons (left) + Advanced stats butterfly (right) -->
   <div id="tracker-row1">
@@ -513,9 +573,10 @@ body{font-family:var(--font);font-size:var(--fs-body-m);color:var(--text);backgr
   <div id="viewer-sticky-header">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
       <button class="viewer-back" style="margin-bottom:0" onclick="closeViewer()">&#8249; Back to tracker</button>
-      <div style="display:flex;gap:6px">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
         <button id="btn-copy-set" class="hidden" onclick="copySetTSV()" style="font-size:11px;padding:6px 12px;border-radius:var(--radius);border:0.5px solid var(--border);background:var(--bg2);color:var(--text2);cursor:pointer;font-family:var(--font)">Copy plain text</button>
         <button id="btn-copy-match" class="hidden" onclick="copyMatchTSV()" style="font-size:11px;padding:6px 12px;border-radius:var(--radius);border:0.5px solid var(--border);background:var(--bg2);color:var(--text2);cursor:pointer;font-family:var(--font)">Copy plain text</button>
+        <button id="btn-copy-match-assess" class="hidden" onclick="copyMatchAssessment()" style="font-size:11px;padding:6px 12px;border-radius:var(--radius);border:0.5px solid var(--border);background:var(--bg2);color:var(--text2);cursor:pointer;font-family:var(--font)">Copy assessment</button>
         <button id="btn-screenshot" class="hidden" onclick="captureScreenshot()" style="font-size:11px;padding:6px 12px;border-radius:var(--radius);border:0.5px solid var(--border);background:var(--bg2);color:var(--text2);cursor:pointer;font-family:var(--font)">Save image</button>
         <button id="btn-present" class="hidden" onclick="openPresent()" style="font-size:11px;padding:6px 12px;border-radius:var(--radius);border:0.5px solid #378ADD;background:#0C2440;color:#7EB8FF;cursor:pointer;font-family:var(--font)">Present ↗</button>
       </div>
@@ -530,7 +591,7 @@ body{font-family:var(--font);font-size:var(--fs-body-m);color:var(--text);backgr
     <div class="viewer-score-line" id="viewer-score-line"></div>
 
     <!-- Scoreboard (read-only) -->
-    <div class="scoreboard">
+    <div class="scoreboard scoreboard-compact">
       <div class="score-side" id="viewer-score-my-side">
         <div class="team-name" id="viewer-name-my">My Team</div>
         <div class="score-num" id="viewer-sc-my">0</div>
@@ -546,6 +607,8 @@ body{font-family:var(--font);font-size:var(--fs-body-m);color:var(--text);backgr
   </div><!-- /viewer-sticky-header -->
 
     <div id="viewer-body">
+    <!-- Assessment (set or match) — filled by renderSetAssessment / renderMatchAssessment -->
+    <div id="viewer-assess" style="grid-column:1/-1"></div>
     <!-- Centered STATS title spanning both columns -->
     <div class="stats-section-title" style="grid-column:1/-1">Stats</div>
 
@@ -666,6 +729,304 @@ body{font-family:var(--font);font-size:var(--fs-body-m);color:var(--text);backgr
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
+/* Set + match assessment — plain JS, no dependencies, no DOM.
+   Works in a <script> tag (global KSVAssess) or Node (module.exports).
+   Verified with test_assessment.js against test_cases.json. */
+(function (root) {
+  'use strict';
+
+  // Level: 1 = Narrow, 2 = Plain, 3 = Strong.  Labels are a replaceable surface: edit only these tables.
+  var SET_LABELS = {
+    'W|Earned': ['Hard-fought Win', 'Earned Win', 'Dominant Win'],
+    'W|Given': ['Opportunistic Win', 'Gifted Win', 'Free Win'],
+    'L|Earned': ['Avoidable Loss', 'Self-inflicted Loss', 'Squandered Loss'],
+    'L|Given': ['Hard-fought Loss', 'Deserved Loss', 'Overwhelming Loss'],
+    'W|Comeback': ['Comeback Win', 'Comeback Win', 'Comeback Win'],
+    'L|Comeback': ['Blown-lead Loss', 'Blown-lead Loss', 'Blown-lead Loss']
+  };
+  var MATCH_LABELS = {
+    'W|Even': ['Narrow Win', 'Well-fought Win', 'Gifted Win'],
+    'L|Even': ['Narrow Loss', 'Well-fought Loss', 'Sloppy Loss'],
+    'W|Superior': ['Underwhelming Win', 'Convincing Win', 'Dominant Win'],
+    'L|Superior': ['Unexpected Loss', 'Upset Loss', 'Self-inflicted Loss'],
+    'W|Inferior': ['Opportunistic Win', 'Unexpected Win', 'Gifted Win'],
+    'L|Inferior': ['Closer than expected Loss', 'Deserved Loss', 'Overwhelming Loss']
+  };
+  var BASE = {
+    'W|Given|1': 'a well-fought set where they had the edge, but we held on as their errors mounted.',
+    'W|Given|2': 'they had the offensive edge, but their excessive errors gave us the win.',
+    'W|Given|3': 'their excessive errors drove the lopsided score.',
+    'W|Earned|1': 'a sloppy set where our inefficiency kept them in it, but our offensive edge prevailed.',
+    'W|Earned|2': 'we had the clear offensive edge.',
+    'W|Earned|3': 'an exceptional offensive output.',
+    'L|Given|1': 'a tight set, but they had the offensive edge.',
+    'L|Given|2': 'they had the clear offensive edge.',
+    'L|Given|3': 'we were dominated offensively.',
+    'L|Earned|1': 'our errors, more than their offense, decided the set.',
+    'L|Earned|2': 'our errors, more than their offense, decided the set.',   // provisional
+    'L|Earned|3': 'our unusually inefficient play gave the set away.'
+  };
+  var CLEAN_MAX_ERRORS = 2; // provisional
+  var ACE_MIN = 7;          // provisional
+
+  /* Build the input object for one set from the tracker's 28-column import row (array of strings).
+     Index = 0-based position in the 28-column import row. */
+  function setFromTsv(f) {
+    function n(v) { v = parseFloat(v); return isNaN(v) ? 0 : v; }
+    function runs(v) { return String(v || '').split(',').filter(function (x) { return x.trim() !== ''; }).map(function (x) { return Math.trunc(parseFloat(x)); }); }
+    return {
+      set: n(f[1]), A: n(f[2]), B: n(f[14]),
+      P: n(f[4]) + n(f[5]) + n(f[6]), OE: n(f[7]),
+      OP: n(f[16]) + n(f[17]) + n(f[18]), UE: n(f[19]),
+      aces: n(f[6]), opp_aces: n(f[18]),
+      first_us: String(f[0] || '').trim().toLowerCase().indexOf('my') === 0,
+      our_runs: runs(f[13]), opp_runs: runs(f[25])
+    };
+  }
+
+  function source(s) {
+    // pg = P - OP (production gap), eg = OE - UE (error gap); margin = pg + eg.
+    // Win: Earned if production is at least as big a part of the margin as errors (ties -> Earned),
+    //      OR if our production beat the errors they gave us AND we did not get out-produced (P > OE and pg >= 0).
+    // Loss: Given only if they out-produced us (pg < 0) AND most of their points were their own production
+    //       (our errors did not outweigh their offense: UE <= OP). Otherwise Earned: our errors decided it.
+    var pg = s.P - s.OP, eg = s.OE - s.UE;
+    if (s.A > s.B) return (pg >= eg || (s.P > s.OE && pg >= 0)) ? 'Earned' : 'Given';
+    return (pg < 0 && s.UE <= s.OP) ? 'Given' : 'Earned';
+  }
+
+  function degree(s, src) {
+    var A = s.A, B = s.B, win = A > B, margin = Math.abs(A - B), pg = s.P - s.OP, total = A + B, share;
+    if (win) share = A ? (src === 'Given' ? s.OE / A : s.P / A) : 0;
+    else share = B ? (src === 'Given' ? s.OP / B : s.UE / B) : 0;
+    if (margin >= 9 && share >= 0.55) return 3;
+    if (!win && src === 'Earned' && s.UE > s.OP && (s.UE - s.OP) / total >= 0.20 && margin >= 5) return 3;
+    var against = (win && pg < 0) || (!win && pg > 0);
+    if ((Math.abs(pg) / total >= 0.24 || against) && margin >= 5) return 3;
+    if (margin === 1) return 1;
+    if (margin === 2) {
+      var w = win ? A : B, wp = win ? s.P : s.OP;
+      if (!(w && wp / w >= 0.70)) return 1;
+    }
+    return 2;
+  }
+
+  function progression(s) {
+    var o = s.our_runs, t = s.opp_runs, a = 0, b = 0, oi = 0, ti = 0, turn = s.first_us ? 'o' : 't', mlUs = 0, mlTh = 0, runs = [];
+    while (oi < o.length || ti < t.length) {
+      if (turn === 'o') { if (oi < o.length) { runs.push(['us', o[oi], a, b]); a += o[oi]; oi++; } turn = 't'; }
+      else { if (ti < t.length) { runs.push(['them', t[ti], a, b]); b += t[ti]; ti++; } turn = 'o'; }
+      mlUs = Math.max(mlUs, a - b); mlTh = Math.max(mlTh, b - a);
+    }
+    return { a: a, b: b, mlUs: mlUs, mlTh: mlTh, runs: runs };
+  }
+
+  // Comeback: only if the serve runs rebuild the final score. Returns null or details.
+  function comeback(s) {
+    var p = progression(s);
+    if (p.a !== s.A || p.b !== s.B || !p.runs.length) return null;
+    var win = s.A > s.B, wside = win ? 'us' : 'them', leadLost = win ? p.mlTh : p.mlUs, big = null;
+    p.runs.forEach(function (x) {
+      var before = win ? (x[3] - x[2]) : (x[2] - x[3]); // winner's deficit before the run
+      if (x[0] === wside && x[1] >= 10 && before > 0) big = x;
+    });
+    if (big) return { kind: 'run', run: big[1], beforeUs: big[2], beforeThem: big[3],
+      endsSet: win ? (big[2] + big[1] === s.A) : (big[3] + big[1] === s.B), lead: leadLost };
+    if (leadLost >= 7) return { kind: 'lead', lead: leadLost };
+    return null;
+  }
+
+  function comebackSentence(s, cb) {
+    var win = s.A > s.B, d = '–';
+    if (cb.kind === 'run') {
+      var end = cb.endsSet ? (win ? ' to close out the set.' : ' to end the set.') : '.';
+      if (win) return 'down ' + cb.beforeThem + d + cb.beforeUs + ', we stormed back with a ' + cb.run + d + '0 run' + end;
+      return 'a decisive ' + cb.beforeUs + d + cb.beforeThem + ' lead turned into an ' + cb.run + d + '0 collapse' + end;
+    }
+    return win ? 'we came back from a ' + cb.lead + '-point deficit to win the set.'
+               : 'a ' + cb.lead + '-point lead slipped away and cost us the set.'; // provisional wording
+  }
+
+  function hasData(s) { return (s.P + s.OP + s.OE + s.UE) > 0; }
+
+  /* Assess one set. Returns {result, attr, level, label, sentence}. Ties: result 'T', blanks, label 'Tie'. */
+  function assessSet(s) {
+    // Score-only sets (no production or errors recorded) cannot be assessed.
+    if (!hasData(s)) return { result: s.A === s.B ? 'T' : (s.A > s.B ? 'W' : 'L'), attr: '', level: '', label: 'Not enough data', sentence: '', nodata: true };
+    if (s.A === s.B) return { result: 'T', attr: '', level: '', label: 'Tie', sentence: '' };
+    var res = s.A > s.B ? 'W' : 'L', src = source(s), lvl = degree(s, src), cb = comeback(s), lab, t;
+    if (cb) {
+      lab = SET_LABELS[res + '|Comeback'][0];
+      return { result: res, attr: 'Comeback', level: 3, label: lab, sentence: lab + ': ' + comebackSentence(s, cb), underlying: src };
+    }
+    lab = SET_LABELS[res + '|' + src][lvl - 1];
+    var k = res + '|' + src + '|' + lvl, clean = s.UE <= CLEAN_MAX_ERRORS;
+    t = BASE[k];
+    if (k === 'W|Earned|2' && clean) t = 'an offensive edge sharpened by clean, efficient play.';
+    // provisional: the "sloppy" wording only applies when our errors exceeded their production (UE > OP); otherwise stay neutral
+    // Sentences may only claim what the attribution guarantees about production (pg = P - OP):
+    var pg = s.P - s.OP;
+    if (k === 'L|Earned|1' || k === 'L|Earned|2') {
+      if (pg > 0) t = 'we had the offensive edge, but our errors cost us the set.';
+      else if (pg === 0) t = 'production was even, but our errors decided the set.';
+    }
+    if ((k === 'W|Given|1' || k === 'W|Given|2') && pg >= 0) t = 'their errors, more than our offense, decided the set.';
+    if (k === 'W|Earned|1' && !(s.UE > s.OP)) t = 'a tight set that went down to the wire, and we earned the win.';
+    if (k === 'W|Earned|3') {
+      if (s.aces >= ACE_MIN) t = 'an exceptional offensive output amplified by overwhelming serving.';
+      else if (clean) t = 'an exceptional offensive output amplified by clean, efficient play.';
+    }
+    if (k === 'W|Given|3' && clean) t = 'clean, efficient play gave us the offensive edge, but their excessive errors drove the lopsided score.';
+    // provisional: a Given loss is "made worse by our errors" only when we gave away more than we received (UE > OE)
+    if (res === 'L' && src === 'Given' && s.UE > s.OE) t = t.replace(/\.$/, '') + ', made worse by our errors.';
+    if (k === 'L|Given|3' && s.opp_aces >= ACE_MIN) t = 'we were dominated offensively, made worse by exceptionally poor serve reception.';
+    return { result: res, attr: src, level: lvl, label: lab, sentence: lab + ': ' + t };
+  }
+
+  function round(x, d) { var m = Math.pow(10, d); return Math.round(x * m + (x >= 0 ? 1e-9 : -1e-9)) / m; }
+
+  /* Assess one match from ALL its saved sets (array of set input objects). */
+  function assessMatch(sets) {
+    var sw = 0, sl = 0, P = 0, OP = 0, OE = 0, pts = 0, marg = 0;
+    var used = 0;
+    // Results and margins use every set; production share and the 55% cap use only sets with recorded stats.
+    sets.forEach(function (s) { if (s.A > s.B) sw++; else if (s.A < s.B) sl++; marg += s.A - s.B; if (hasData(s)) { used++; P += s.P; OP += s.OP; OE += s.OE; pts += s.A; } });
+    if (!used) return { result: sw === sl ? 'T' : (sw > sl ? 'W' : 'L'), strength: '', level: '', label: 'Not enough data', share: '', avgMargin: '', used: 0, nodata: true };
+    if (sw === sl) return { result: 'T', strength: '', level: '', label: 'Tie', share: '', avgMargin: '', used: used };
+    var res = sw > sl ? 'W' : 'L', share = (P + OP) ? (P - OP) / (P + OP) : 0, avg = marg / sets.length;
+    var strength = Math.abs(share) < 0.10 ? 'Even' : (share > 0 ? 'Superior' : 'Inferior');
+    var lvl = Math.abs(sw - sl) === 1 ? 1 : (Math.abs(avg) >= 5 ? 3 : 2);
+    if (res === 'W' && strength === 'Superior' && lvl === 3 && pts && OE / pts > 0.55) lvl = 2; // 55% cap
+    return { result: res, strength: strength, level: lvl, label: MATCH_LABELS[res + '|' + strength][lvl - 1],
+             share: round(share, 3), avgMargin: round(avg, 1), used: used };
+  }
+
+  /* Paste rows (tab-separated, no header). Set: Result, Attribution, Level, Label, Sentence.  Match: Strength, Level, Assessment, Production Share, Avg Set Margin. */
+  function setRowTsv(a) { return [a.result, a.attr, a.level, a.label, a.sentence].join('\t'); }
+  function matchRowTsv(a) { return [a.strength, a.level, a.label].join('\t'); } // trimmed to 3 columns (Production Share / Avg Set Margin dropped from the paste row)
+
+  var api = { setRowTsv: setRowTsv, matchRowTsv: matchRowTsv, setFromTsv: setFromTsv, assessSet: assessSet, assessMatch: assessMatch, SET_LABELS: SET_LABELS, MATCH_LABELS: MATCH_LABELS };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.KSVAssess = api;
+})(this);
+</script>
+<script>
+/* KSV anomaly flags — compares a set (or match) to a team's referential ranges and returns signal codes
+   for the KSV Archive website.  Code format  side:stat:tier   e.g.  opp:oerr:rec
+     side  us | opp        (us = the home team, i.e. the tracker's "my team")
+     stat  pts kil blk ace oerr run | eAN eAO eSN eSO | ppct peff so
+           run = longest serve run of that side in the set (consecutive points scored while serving). Set-level only: no match flag.
+           oerr = points from the OTHER side's errors (the tracker's "Opponent errors" row, so opp:oerr = OUR errors)
+           eAN/eAO/eSN/eSO = errors COMMITTED by that side: attack-net, attack-out, serve-net, serve-out
+     tier  rec (above every recorded value) | ext (very high) | hi (high) | lo (low) | xlo (very low) | lrec (below every recorded value)
+   Works in a <script> (global KSVFlags) or Node (module.exports). */
+(function (root) {
+  'use strict';
+  var COUNT = ['kil', 'blk', 'ace', 'prod', 'oerr', 'eAN', 'eAO', 'eSN', 'eSO'];
+  var RATE = ['ppct', 'peff', 'so'];
+  var ORDER = { rec: 5, lrec: 5, ext: 4, xlo: 4, hi: 3, lo: 3 };
+  function n(x) { var v = parseInt(x, 10); return isNaN(v) ? 0 : v; }
+  function runs(s) { return String(s || '').split(',').map(function (a) { return a.trim(); }).filter(function (a) { return /^\d+$/.test(a); }).map(Number); }
+  function sum(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
+
+  /* cols: the 28-column set row (strings or numbers). Returns { us:{stat:value}, opp:{…}, total } with only the stats that were recorded consistently. */
+  function statsFromCols(c) {
+    var v = []; for (var i = 0; i < 28; i++) v.push(n(c[i]));
+    var out = { us: {}, opp: {}, total: v[2] + v[14] };
+    if (v[4] + v[5] + v[6] + v[16] + v[17] + v[18] + v[7] + v[19] === 0) return out;   // score only
+    var P = v[4] + v[5] + v[6], OP = v[16] + v[17] + v[18];
+    var okUs = v[2] === P + v[7], okOpp = v[14] === OP + v[19];
+    function side(mine) {
+      var d = {}, tot = mine ? v[2] : v[14], k = mine ? v[4] : v[16], b = mine ? v[5] : v[17], a = mine ? v[6] : v[18];
+      var oe = mine ? v[7] : v[19], ue = mine ? v[19] : v[7], p = k + b + a, ok = mine ? okUs : okOpp;
+      d.pts = tot;
+      if (ok) {
+        d.kil = k; d.blk = b; d.ace = a; d.prod = p; d.oerr = oe; if (tot) d.ppct = p / tot;
+        if (okUs && okOpp && tot) d.peff = (p - ue) / tot;
+      }
+      // errors committed BY this side, by type (only when the types account for the whole total)
+      var sub = mine ? v.slice(20, 25) : v.slice(8, 13);
+      if (ue > 0 && sum(sub) === ue && okUs && okOpp) { d.eAN = sub[0]; d.eAO = sub[1]; d.eSN = sub[2]; d.eSO = sub[3]; }
+      var own = runs(mine ? c[13] : c[25]);
+      if (own.length && String(c[0] || '') !== '') d.run = Math.max.apply(null, own);   // longest serve run (set-level only)
+      var oruns = runs(mine ? c[25] : c[13]);
+      if (oruns.length && String(c[0] || '') !== '') d.so = oruns.length / (oruns.length + sum(oruns));
+      return d;
+    }
+    out.us = side(true); out.opp = side(false);
+    return out;
+  }
+
+  /* Records compare the raw value (a record is a record whatever the set length); the softer tiers scale count
+     thresholds DOWN for short sets (a 15-point decider shouldn't need 12 kills to be "high"). */
+  function tierOf(value, t, f) {
+    if (!t || value === null || value === undefined) return null;
+    var s = f || 1;
+    if (value > t.max + 1e-9) return 'rec';
+    if (t.lrec !== null && t.lrec !== undefined && value < t.lrec - 1e-9) return 'lrec';
+    if (t.ext !== null && t.ext !== undefined && value >= t.ext * s - 1e-9) return 'ext';
+    if (t.hi !== null && t.hi !== undefined && value >= t.hi * s - 1e-9) return 'hi';
+    if (t.xlo !== null && t.xlo !== undefined && value <= t.xlo * s + 1e-9) return 'xlo';
+    if (t.lo !== null && t.lo !== undefined && value <= t.lo * s + 1e-9) return 'lo';
+    return null;
+  }
+  function scaleFor(total, stat) {
+    if (stat === 'pts' || stat === 'run' || RATE.indexOf(stat) >= 0) return 1;
+    return Math.max(0.5, Math.min(1, total / 36));
+  }
+  function flagsFrom(stats, table, scaled, emit) {
+    var codes = [];
+    ['us', 'opp'].forEach(function (side) {
+      Object.keys(stats[side]).forEach(function (stat) {
+        var t = table[side + '.' + stat]; if (!t) return;
+        var tier = tierOf(stats[side][stat], t, scaled ? scaleFor(stats.total, stat) : 1);
+        if (tier && (!emit || emit.indexOf(tier) >= 0)) codes.push({ side: side, stat: stat, tier: tier, value: stats[side][stat] });
+      });
+    });
+    codes.sort(function (a, b) { return (ORDER[b.tier] - ORDER[a.tier]); });
+    return codes;
+  }
+  function isTeam(name, ref) { return !!ref && String(name || '').trim().toUpperCase() === ref.team; }
+
+  function detectSet(cols, ref) { return ref ? flagsFrom(statsFromCols(cols), ref.set, true, ref.emit) : []; }
+  /* Match = per-set means (rates likewise) over the sets that have data; a stat counts only if recorded in every such set. */
+  function aggregateMatch(rows) {
+    var per = rows.map(statsFromCols).filter(function (s) { return Object.keys(s.us).length; });
+    if (per.length < 2) return null;
+    var agg = { us: {}, opp: {}, total: 0 };
+    ['us', 'opp'].forEach(function (side) {
+      COUNT.concat(RATE).forEach(function (k) {
+        var vals = per.filter(function (s) { return s[side][k] !== undefined; }).map(function (s) { return s[side][k]; });
+        if (vals.length >= 2 && vals.length === per.length) agg[side][k] = sum(vals) / vals.length;
+      });
+    });
+    return agg;
+  }
+  function detectMatch(rows, ref) {
+    if (!ref) return [];
+    var agg = aggregateMatch(rows);
+    return agg ? flagsFrom(agg, ref.match, false, ref.emit) : [];
+  }
+  function codeString(list) { return list.map(function (f) { return f.side + ':' + f.stat + ':' + f.tier; }).join(';'); }
+
+  var NAME = { kil: 'kills', blk: 'blocks', ace: 'aces', prod: 'production', pts: 'points', ppct: 'production %', peff: 'production eff.', so: 'sideout %',
+    run: 'longest serve run', eAN: 'attack-net errors', eAO: 'attack-out errors', eSN: 'serve-net errors', eSO: 'serve-out errors' };
+  var TIER = { rec: 'record high', lrec: 'record low', ext: 'very high', xlo: 'very low', hi: 'high', lo: 'low' };
+  function chipText(f) {
+    var who = f.side === 'us' ? 'Our' : 'Their', stat;
+    if (f.stat === 'oerr') stat = f.side === 'us' ? 'Their errors' : 'Our errors';       // errors the other side gave this side
+    else if (/^e[AS][NO]$/.test(f.stat)) stat = who + ' ' + NAME[f.stat];
+    else stat = who + ' ' + NAME[f.stat];
+    var val = RATE.indexOf(f.stat) >= 0 ? Math.round(f.value * 100) + '%' : (Math.round(f.value * 10) / 10);
+    return stat + ': ' + TIER[f.tier] + ' (' + val + ')';
+  }
+  var api = { aggregateMatch: aggregateMatch, flagsFrom: flagsFrom, statsFromCols: statsFromCols, detectSet: detectSet, detectMatch: detectMatch, codeString: codeString, chipText: chipText, isTeam: isTeam };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.KSVFlags = api;
+})(this);
+
+/* Referential ranges, one entry per team (matched on team name, case-insensitive). WGAH — built from 420 set rows (346 with stats) / 111 matches (2026-12-09). BACK AT IT — built from 113 set rows / 34 matches (2026-12-09); separate from WGAH, never pooled. Replace this block to update. emit = which tiers are exported as flags. */
+var KSV_REFS=[{"team":"WGAH","version":"2026-12-09-draft","emit":["rec","lrec","ext","xlo"],"set":{"us.pts":{"n":346,"med":21.0,"lo":null,"xlo":null,"hi":null,"ext":null,"max":25,"min":5,"lrec":null},"us.kil":{"n":346,"med":8.0,"lo":4,"xlo":2,"hi":13,"ext":15,"max":15,"min":1,"lrec":1},"us.blk":{"n":346,"med":0.0,"lo":null,"xlo":null,"hi":3,"ext":4,"max":4,"min":0,"lrec":null},"us.ace":{"n":346,"med":3.0,"lo":null,"xlo":null,"hi":7,"ext":8,"max":10,"min":0,"lrec":null},"us.prod":{"n":346,"med":12.0,"lo":6,"xlo":4,"hi":17,"ext":18,"max":19,"min":4,"lrec":4},"us.oerr":{"n":346,"med":7.0,"lo":3,"xlo":2,"hi":12,"ext":13,"max":14,"min":0,"lrec":0},"us.run":{"n":83,"med":4.0,"lo":null,"xlo":null,"hi":8,"ext":8,"max":11,"min":2,"lrec":null},"us.eAN":{"n":68,"med":4.0,"lo":null,"xlo":null,"hi":8,"ext":10,"max":10,"min":0,"lrec":null},"us.eAO":{"n":68,"med":2.0,"lo":null,"xlo":null,"hi":5,"ext":null,"max":5,"min":0,"lrec":null},"us.eSN":{"n":68,"med":1.0,"lo":null,"xlo":null,"hi":5,"ext":6,"max":6,"min":0,"lrec":null},"us.eSO":{"n":68,"med":1.0,"lo":null,"xlo":null,"hi":3,"ext":null,"max":3,"min":0,"lrec":null},"us.ppct":{"n":346,"med":0.62,"lo":0.45,"xlo":0.38,"hi":0.76,"ext":0.86,"max":1.0,"min":0.3,"lrec":0.3},"us.peff":{"n":346,"med":0.2,"lo":-0.13,"xlo":-0.41,"hi":0.47,"ext":0.61,"max":1.0,"min":-0.75,"lrec":-0.75},"us.so":{"n":83,"med":0.35,"lo":0.3,"xlo":0.26,"hi":0.42,"ext":0.47,"max":0.5,"min":0.25,"lrec":0.25},"opp.pts":{"n":346,"med":17.5,"lo":null,"xlo":null,"hi":null,"ext":null,"max":26,"min":3,"lrec":null},"opp.kil":{"n":346,"med":6.0,"lo":2,"xlo":1,"hi":10,"ext":13,"max":14,"min":0,"lrec":0},"opp.blk":{"n":346,"med":0.0,"lo":null,"xlo":null,"hi":3,"ext":4,"max":5,"min":0,"lrec":null},"opp.ace":{"n":346,"med":1.0,"lo":null,"xlo":null,"hi":5,"ext":7,"max":10,"min":0,"lrec":null},"opp.prod":{"n":346,"med":8.0,"lo":3,"xlo":1,"hi":15,"ext":17,"max":18,"min":1,"lrec":1},"opp.oerr":{"n":346,"med":8.0,"lo":3,"xlo":1,"hi":13,"ext":15,"max":17,"min":0,"lrec":0},"opp.run":{"n":83,"med":4.0,"lo":null,"xlo":null,"hi":8,"ext":9,"max":11,"min":2,"lrec":null},"opp.eAN":{"n":67,"med":2.0,"lo":null,"xlo":null,"hi":6,"ext":null,"max":7,"min":0,"lrec":null},"opp.eAO":{"n":67,"med":2.0,"lo":null,"xlo":null,"hi":5,"ext":6,"max":7,"min":0,"lrec":null},"opp.eSN":{"n":67,"med":1.0,"lo":null,"xlo":null,"hi":4,"ext":null,"max":4,"min":0,"lrec":null},"opp.eSO":{"n":67,"med":1.0,"lo":null,"xlo":null,"hi":4,"ext":null,"max":5,"min":0,"lrec":null},"opp.ppct":{"n":346,"med":0.5,"lo":0.33,"xlo":0.23,"hi":0.69,"ext":0.81,"max":1.0,"min":0.125,"lrec":0.125},"opp.peff":{"n":346,"med":0.06,"lo":-0.32,"xlo":-0.62,"hi":0.35,"ext":0.52,"max":1.0,"min":-1.6,"lrec":-1.6},"opp.so":{"n":83,"med":0.33,"lo":0.28,"xlo":0.24,"hi":0.4,"ext":0.45,"max":0.4667,"min":0.2222,"lrec":0.2222}},"match":{"us.kil":{"n":91,"med":8.5,"lo":5.67,"xlo":5.29,"hi":10.75,"ext":12.32,"max":13.0,"min":5.0,"lrec":5.0},"us.blk":{"n":91,"med":0.67,"lo":null,"xlo":null,"hi":1.25,"ext":1.62,"max":4.0,"min":0.0,"lrec":null},"us.ace":{"n":91,"med":2.75,"lo":null,"xlo":null,"hi":5.33,"ext":6.31,"max":7.0,"min":0.3333,"lrec":null},"us.prod":{"n":91,"med":12.2,"lo":9.0,"xlo":7.55,"hi":15.0,"ext":16.0,"max":17.0,"min":6.0,"lrec":6.0},"us.oerr":{"n":91,"med":7.33,"lo":5.33,"xlo":4.53,"hi":9.25,"ext":10.92,"max":12.0,"min":4.2,"lrec":4.2},"us.ppct":{"n":91,"med":0.63,"lo":0.52,"xlo":0.44,"hi":0.73,"ext":0.76,"max":0.782,"min":0.4137,"lrec":0.4137},"us.peff":{"n":91,"med":0.19,"lo":-0.04,"xlo":-0.22,"hi":0.39,"ext":0.45,"max":0.4605,"min":-0.4139,"lrec":-0.4139},"opp.kil":{"n":91,"med":6.0,"lo":3.67,"xlo":2.67,"hi":8.33,"ext":8.94,"max":9.75,"min":2.0,"lrec":2.0},"opp.blk":{"n":91,"med":0.67,"lo":null,"xlo":null,"hi":1.4,"ext":2.25,"max":3.3333,"min":0.0,"lrec":null},"opp.ace":{"n":91,"med":1.75,"lo":null,"xlo":null,"hi":3.25,"ext":4.15,"max":4.3333,"min":0.25,"lrec":null},"opp.prod":{"n":91,"med":8.33,"lo":5.67,"xlo":4.67,"hi":11.75,"ext":13.5,"max":15.3333,"min":3.6667,"lrec":3.6667},"opp.oerr":{"n":91,"med":8.25,"lo":6.0,"xlo":5.0,"hi":10.67,"ext":11.67,"max":13.3333,"min":3.3333,"lrec":3.3333},"opp.ppct":{"n":91,"med":0.5,"lo":0.36,"xlo":0.33,"hi":0.63,"ext":0.69,"max":0.8246,"min":0.2533,"lrec":0.2533},"opp.peff":{"n":91,"med":0.06,"lo":-0.22,"xlo":-0.51,"hi":0.21,"ext":0.35,"max":0.5369,"min":-0.7185,"lrec":-0.7185}}},{"team":"BACK AT IT","version":"2026-12-09-draft","emit":["rec","lrec","ext","xlo"],"set":{"us.pts":{"n":113,"med":21.0,"lo":null,"xlo":null,"hi":null,"ext":null,"max":24,"min":7,"lrec":null},"us.kil":{"n":113,"med":7.0,"lo":3,"xlo":null,"hi":12,"ext":14,"max":15,"min":2,"lrec":2},"us.blk":{"n":113,"med":0.0,"lo":null,"xlo":null,"hi":2,"ext":3,"max":3,"min":0,"lrec":null},"us.ace":{"n":113,"med":4.0,"lo":null,"xlo":null,"hi":8,"ext":12,"max":14,"min":0,"lrec":null},"us.prod":{"n":113,"med":12.0,"lo":5,"xlo":2,"hi":18,"ext":19,"max":19,"min":2,"lrec":2},"us.oerr":{"n":113,"med":7.0,"lo":3,"xlo":2,"hi":12,"ext":13,"max":15,"min":2,"lrec":2},"us.ppct":{"n":113,"med":0.62,"lo":0.44,"xlo":0.32,"hi":0.81,"ext":0.86,"max":0.9048,"min":0.1333,"lrec":0.1333},"us.peff":{"n":62,"med":0.3,"lo":0.05,"xlo":-0.06,"hi":0.57,"ext":0.62,"max":0.6667,"min":-0.25,"lrec":-0.25},"opp.pts":{"n":113,"med":15.0,"lo":null,"xlo":null,"hi":null,"ext":null,"max":25,"min":1,"lrec":null},"opp.kil":{"n":62,"med":5.0,"lo":1,"xlo":null,"hi":12,"ext":14,"max":16,"min":0,"lrec":0},"opp.blk":{"n":62,"med":0.0,"lo":null,"xlo":null,"hi":2,"ext":3,"max":3,"min":0,"lrec":null},"opp.ace":{"n":62,"med":1.0,"lo":null,"xlo":null,"hi":6,"ext":8,"max":10,"min":0,"lrec":null},"opp.prod":{"n":62,"med":8.5,"lo":2,"xlo":null,"hi":16,"ext":20,"max":20,"min":0,"lrec":0},"opp.oerr":{"n":62,"med":6.0,"lo":2,"xlo":null,"hi":11,"ext":12,"max":12,"min":0,"lrec":0},"opp.ppct":{"n":62,"med":0.58,"lo":0.34,"xlo":0.19,"hi":0.8,"ext":0.93,"max":1.0,"min":0.0,"lrec":0.0},"opp.peff":{"n":62,"med":0.06,"lo":-0.62,"xlo":-1.28,"hi":0.4,"ext":0.52,"max":0.6667,"min":-6.0,"lrec":-6.0}},"match":{"us.kil":{"n":34,"med":7.78,"lo":4.65,"xlo":3.88,"hi":10.33,"ext":11.35,"max":13.0,"min":3.3333,"lrec":3.3333},"us.blk":{"n":34,"med":0.33,"lo":null,"xlo":null,"hi":0.94,"ext":1.36,"max":1.5,"min":0.0,"lrec":null},"us.ace":{"n":34,"med":3.55,"lo":null,"xlo":null,"hi":6.9,"ext":8.47,"max":10.6667,"min":0.6667,"lrec":null},"us.prod":{"n":34,"med":12.5,"lo":7.17,"xlo":5.71,"hi":16.0,"ext":17.17,"max":18.0,"min":4.3333,"lrec":4.3333},"us.oerr":{"n":34,"med":6.83,"lo":4.77,"xlo":3.55,"hi":9.62,"ext":10.12,"max":10.6667,"min":3.0,"lrec":3.0},"us.ppct":{"n":34,"med":0.63,"lo":0.48,"xlo":0.43,"hi":0.76,"ext":0.82,"max":0.8571,"min":0.3778,"lrec":0.3778}}}];
+</script>
+<script>
 var ERRORS=['atk-out','atk-net','srv-out','srv-net','other'];
 var ALL_CATS=['attack','block','serve','atk-out','atk-net','srv-out','srv-net','other'];
 var CAT_LABELS={attack:'Attack (kill)',block:'Block',serve:'Serve (ace)','atk-out':'Atk err — out','atk-net':'Atk err — net','srv-out':'Srv err — out','srv-net':'Srv err — net',other:'Other err'};
@@ -682,7 +1043,15 @@ var visMomChart=null;
 
 function show(id){document.getElementById(id).classList.remove('hidden');}
 function hide(id){document.getElementById(id).classList.add('hidden');}
-function showScreen(name){['screen-setup','screen-tracker','screen-viewer'].forEach(function(s){hide(s);});show('screen-'+name);window.scrollTo(0,0);}
+function adjustFixedHeaderOffset(){
+  // On mobile (no 900px media query), headers are position:fixed — offset body content
+  if(window.innerWidth>=900)return;
+  // (tracker header is position:sticky on phones now, so it needs no offset)
+  var vh=document.getElementById('viewer-sticky-header');
+  var vb=document.getElementById('viewer-body');
+  if(vh&&vb)vb.style.marginTop=(vh.offsetHeight+16)+'px';
+}
+function showScreen(name){['screen-setup','screen-tracker','screen-viewer'].forEach(function(s){hide(s);});show('screen-'+name);window.scrollTo(0,0);setTimeout(adjustFixedHeaderOffset,0);}
 
 function updateServeButtons(){
   var myVal=document.getElementById('inp-my').value.trim();
@@ -925,36 +1294,13 @@ function renderVisRunTimeline(myRuns,oppRuns,el,myName,oppName,firstServer,cellS
     var lbl=document.createElement('div');lbl.className='run-tl-label '+(isOpp?'opp':'my');
     lbl.textContent=teamName;d.appendChild(lbl);
 
-    // ⚠️ above blank runs (opponent scoring) >= 3
+    // Build sets of run-start indices for inline icon overlays
     var oppKey=teamKey==='my'?'opp':'my';
-    var warnRuns=longRuns(teamKey,oppKey,3);
-    // ⭐️ above scored runs (this team scoring) >= 5
-    var starRuns=longRuns(teamKey,teamKey,5);
-
-    var hasAnnotations=warnRuns.length||starRuns.length;
-    if(hasAnnotations){
-      var annRow=document.createElement('div');
-      annRow.style.cssText='position:relative;height:16px;margin-bottom:2px';
-      warnRuns.forEach(function(r){
-        var leftPx=r.start*(CELL+GAP);
-        var widthPx=(r.end-r.start+1)*CELL+(r.end-r.start)*GAP;
-        var ann=document.createElement('div');
-        ann.style.cssText='position:absolute;left:'+leftPx+'px;width:'+widthPx+'px;text-align:center;font-size:11px;line-height:16px;top:0';
-        ann.textContent='⚠️';annRow.appendChild(ann);
-      });
-      starRuns.forEach(function(r){
-        var leftPx=r.start*(CELL+GAP);
-        var widthPx=(r.end-r.start+1)*CELL+(r.end-r.start)*GAP;
-        var ann=document.createElement('div');
-        ann.style.cssText='position:absolute;left:'+leftPx+'px;width:'+widthPx+'px;text-align:center;font-size:11px;line-height:16px;top:0';
-        ann.textContent='⭐️';annRow.appendChild(ann);
-      });
-      d.appendChild(annRow);
-    }
+    var warnStarts={},starStarts={};
+    longRuns(teamKey,oppKey,3).forEach(function(r){warnStarts[r.start]=true;});
+    longRuns(teamKey,teamKey,5).forEach(function(r){starStarts[r.start]=true;});
 
     // Each blank pip on this team's row corresponds to one opponent point while serving.
-    // fsArr has one letter per such point, in chronological order.
-    // Assign each blank pip its own sequential letter from fsArr.
     var fsArr=teamKey==='my'?myFS:oppFS;
     var pipToLetter={};
     if(fsArr.length){
@@ -968,8 +1314,22 @@ function renderVisRunTimeline(myRuns,oppRuns,el,myName,oppName,firstServer,cellS
     }
 
     var grid=document.createElement('div');grid.className='run-tl-grid';
+    // Add top padding to grid so overlaid icons don't get clipped
+    var hasAnnotations=Object.keys(warnStarts).length||Object.keys(starStarts).length;
+    if(hasAnnotations)grid.style.paddingTop='16px';
     var markerIdx=teamKey==='my'?myMarker:oppMarker;
     pips.forEach(function(pip,idx){
+      // Wrap cell in relative container so icon can be absolute-positioned above it
+      var icon=warnStarts[idx]?'⚠️':(starStarts[idx]?'⭐️':null);
+      var wrapper;
+      if(icon){
+        wrapper=document.createElement('div');
+        wrapper.style.cssText='position:relative;flex-shrink:0;width:'+CELL+'px';
+        var iconEl=document.createElement('div');
+        iconEl.style.cssText='position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:10px;line-height:14px;white-space:nowrap;pointer-events:none';
+        iconEl.textContent=icon;
+        wrapper.appendChild(iconEl);
+      }
       var cell=document.createElement('div');
       if(pip.scorer===teamKey){
         cell.className='rtl-cell pt-'+teamKey;
@@ -983,7 +1343,8 @@ function renderVisRunTimeline(myRuns,oppRuns,el,myName,oppName,firstServer,cellS
         }
       }
       if(idx===markerIdx)cell.classList.add('first-server');
-      grid.appendChild(cell);
+      if(wrapper){wrapper.appendChild(cell);grid.appendChild(wrapper);}
+      else grid.appendChild(cell);
     });
     d.appendChild(grid);return d;
   }
@@ -1289,43 +1650,123 @@ function renderViewerVisualsFullMatch(sets,myName,oppName){
 
 var vCopySet=null; // set being viewed, used by copySetTSV
 
-function copySetTSV(){
-  var s=vCopySet;
-  if(!s){showToast('Nothing to copy');return;}
-  var T='\t';
+function copyToClipboard(text,btnId,doneLabel){
+  var btn=btnId?document.getElementById(btnId):null;
+  function onSuccess(){
+    if(!btn)return;
+    var orig=btn.textContent;
+    btn.textContent=doneLabel||'Copied!';btn.style.color='#7EB8FF';btn.style.borderColor='#378ADD';
+    setTimeout(function(){btn.textContent=orig;btn.style.color='';btn.style.borderColor='';},2000);
+  }
+  function onFail(){showToast('Copy failed — try long-pressing and copying manually');}
+  // Try modern API first
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(onSuccess).catch(function(){
+      // Fallback to execCommand
+      execCopy(text)?onSuccess():onFail();
+    });
+  } else {
+    execCopy(text)?onSuccess():onFail();
+  }
+}
+function execCopy(text){
+  try{
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta);ta.focus();ta.select();
+    var ok=document.execCommand('copy');
+    document.body.removeChild(ta);return ok;
+  }catch(e){return false;}
+}
+
+/* The 28 plain-text columns for one saved set (the import/export format). */
+function setCols(s){
   var my=s.myStats,opp=s.oppStats;
   var myEarned=my.attack+my.block+my.serve;
   var oppEarned=opp.attack+opp.block+opp.serve;
   var myErrTotal=ERRORS.reduce(function(a,c){return a+my[c];},0);
   var oppErrTotal=ERRORS.reduce(function(a,c){return a+opp[c];},0);
-  var myRuns=s.myRuns.join(',');
-  var oppRuns=s.oppRuns.join(',');
-  var myFS=(s.myFailedSideouts||[]).join(',');
-  var oppFS=(s.oppFailedSideouts||[]).join(',');
-  var row=[
-    s.firstServer||'',
-    s.setNum,
-    my.total, myEarned,
-    my.attack, my.block, my.serve,
-    myErrTotal,
-    my['atk-net'], my['atk-out'], my['srv-net'], my['srv-out'], my.other,
-    myRuns||'',
-    opp.total, oppEarned,
-    opp.attack, opp.block, opp.serve,
-    oppErrTotal,
-    opp['atk-net'], opp['atk-out'], opp['srv-net'], opp['srv-out'], opp.other,
-    oppRuns||'',
-    myFS,
-    oppFS
-  ].join(T);
-  navigator.clipboard.writeText(row).then(function(){
-    var btn=document.getElementById('btn-copy-set');
-    var orig=btn.textContent;
-    btn.textContent='Copied!';
-    btn.style.color='#7EB8FF';
-    btn.style.borderColor='#378ADD';
-    setTimeout(function(){btn.textContent=orig;btn.style.color='';btn.style.borderColor='';},2000);
-  }).catch(function(){showToast('Copy failed — try a different browser');});
+  return[
+    s.firstServer||'',s.setNum,
+    my.total,myEarned,my.attack,my.block,my.serve,
+    myErrTotal,my['atk-net'],my['atk-out'],my['srv-net'],my['srv-out'],my.other,
+    s.myRuns.join(','),
+    opp.total,oppEarned,opp.attack,opp.block,opp.serve,
+    oppErrTotal,opp['atk-net'],opp['atk-out'],opp['srv-net'],opp['srv-out'],opp.other,
+    s.oppRuns.join(','),
+    (s.myFailedSideouts||[]).join(','),
+    (s.oppFailedSideouts||[]).join(',')
+  ];
+}
+/* Set row for Copy plain text: the 28 columns plus 6 assessment columns (Result, Attribution, Level, Label, Sentence, Flags).
+   The assessment is derived from the stats at copy time — never stored on the saved set. */
+/* Assessment RULES version (not the app build): bump only when a rule, threshold, sentence template or label table changes.
+   Format <major>.<minor>-<origin> (rules date); origin = tracker | archive. Spec: ksv-assessment-process_v3.0-archive_2026-11-25.md
+   Changelog:
+   3.0-archive (2026-11-25) win Earned also if P>OE and pg>=0 (only source() for wins changes). Made in the archive project.
+   2.0-tracker (2026-10-28) win Earned if pg>=eg; loss Given only if pg<0 and UE<=OP; "Not enough data" for score-only sets;
+                            sentence-truthfulness overrides incl. "made worse by our errors" (Given loss, UE>OE); match row = 3 cols + Flags.
+   1.0-archive (2026-10-14) original handoff (superseded). */
+var ASSESS_VERSION='3.0-archive (2026-11-25)';
+/* Anomaly flags: compared to the home team's referential ranges (only for teams that have one — currently WGAH and Back at it). */
+function refFor(name){for(var i=0;i<KSV_REFS.length;i++)if(KSVFlags.isTeam(name,KSV_REFS[i]))return KSV_REFS[i];return null;}
+function setFlags(s){return KSVFlags.detectSet(setCols(s),refFor(s.myName));}
+function matchFlags(sets){return sets.length?KSVFlags.detectMatch(sets.map(setCols),refFor(sets[0].myName)):[];}
+function flagChips(list,max){
+  if(!list.length)return '';
+  var shown=list.slice(0,max||3).map(function(f){return '<span class="flag-chip'+(f.tier==='rec'||f.tier==='lrec'?' rec':'')+'">'+KSVFlags.chipText(f)+'</span>';}).join('');
+  var more=list.length>(max||3)?'<span class="flag-chip">+'+(list.length-(max||3))+' more</span>':'';
+  return '<div class="flag-row">'+shown+more+'</div>';
+}
+function setRowWithAssessment(s){
+  var cols=setCols(s);
+  var a=KSVAssess.assessSet(KSVAssess.setFromTsv(cols));
+  return cols.join('\t')+'\t'+KSVAssess.setRowTsv(a)+'\t'+KSVFlags.codeString(setFlags(s));
+}
+
+function copySetTSV(){
+  var s=vCopySet;
+  if(!s){showToast('Nothing to copy');return;}
+  copyToClipboard(setRowWithAssessment(s),'btn-copy-set');
+}
+
+/* ── On-screen assessment (computed from stats each time, never stored) ── */
+function sentenceCase(l){return l?l.charAt(0)+l.slice(1).toLowerCase():'';}
+function assessClass(r){return r==='W'?'win':(r==='L'?'loss':'');}
+function setAssessView(s){
+  var a=KSVAssess.assessSet(KSVAssess.setFromTsv(setCols(s)));
+  if(a.nodata)return{res:'',label:sentenceCase(a.label),text:'Only the score was recorded for this set.',nodata:true};
+  return{res:a.result,label:sentenceCase(a.label),text:a.sentence?a.sentence.slice(a.label.length+2):''};
+}
+function renderSetAssessment(s){
+  var x=setAssessView(s);
+  document.getElementById('viewer-assess').innerHTML=
+    '<div class="vis-sub-label">Assessment</div>'
+    +'<div class="assess-card '+assessClass(x.res)+'"><div class="assess-title">'+x.label+'</div>'
+    +(x.text?'<div class="assess-sent">'+x.text+'</div>':'')+flagChips(setFlags(s),4)+'<div class="assess-ver">Assessment rules '+ASSESS_VERSION+'</div></div>';
+}
+function renderMatchAssessment(sets){
+  var m=KSVAssess.assessMatch(sets.map(function(s){return KSVAssess.setFromTsv(setCols(s));}));
+  var rows=sets.map(function(s){
+    var x=setAssessView(s);
+    return '<div class="assess-row"><div class="as-set">'+s.setNum+'</div>'
+      +'<div class="as-sc '+(s.myTotal>s.oppTotal?'win':'')+'">'+s.myTotal+'–'+s.oppTotal+'</div>'
+      +'<div><div class="as-nm">'+x.label+'</div>'+(x.text?'<div class="as-sn">'+x.text+'</div>':'')+flagChips(setFlags(s),3)+'</div></div>';
+  }).join('');
+  document.getElementById('viewer-assess').innerHTML=
+    '<div class="vis-sub-label">Assessment</div>'
+    +'<details class="assess-card '+(m.nodata?'':assessClass(m.result))+'"><summary class="assess-title">'+m.label+'</summary>'
+    +flagChips(matchFlags(sets),4)+'<div class="assess-head"><div>Set</div><div>Score</div><div>Assessment</div></div>'+rows
+    +(m.used<sets.length?'<div class="assess-sent" style="margin-top:8px">The match rating uses '+m.used+' of '+sets.length+' sets; the rest have only a score.</div>':'')+'<div class="assess-ver">Assessment rules '+ASSESS_VERSION+'</div></details>';
+}
+
+/* Match assessment row (Strength, Level, Assessment) from all saved sets. */
+function copyMatchAssessment(){
+  var n=S.savedSets.length;
+  if(!n){showToast('No sets to copy');return;}
+  var a=KSVAssess.assessMatch(S.savedSets.map(function(s){return KSVAssess.setFromTsv(setCols(s));}));
+  var lbl=(a.used<n?'Copied ('+a.used+' of '+n+' sets)':'Copied ('+n+' set'+(n===1?'':'s')+')')+' · v'+ASSESS_VERSION.split(' ')[0];
+  copyToClipboard(KSVAssess.matchRowTsv(a)+'\t'+KSVFlags.codeString(matchFlags(S.savedSets)),'btn-copy-match-assess',lbl);
 }
 
 /* ══════════════ openViewer ══════════════ */
@@ -1354,6 +1795,7 @@ function openViewer(idx){
   vCurrentIdx=idx;
   vCopySet=s;
   hide('btn-copy-match');
+  hide('btn-copy-match-assess');
   show('btn-copy-set');
   show('btn-screenshot');
   show('btn-present');
@@ -1473,8 +1915,10 @@ function openViewer(idx){
   momWrap.style.cssText='position:relative;width:100%;height:180px';
   momWrap.innerHTML='<canvas id="v-vis-momentum"></canvas>';
 
+  renderSetAssessment(s);
   renderViewerVisuals(s);
   showScreen('viewer');
+  setTimeout(adjustFixedHeaderOffset,0);
 }
 
 /* ══════════════ Full Match Viewer ══════════════ */
@@ -1485,6 +1929,7 @@ function openFullMatch(){
   vCopySet=null;
   hide('btn-copy-set');
   show('btn-copy-match');
+  show('btn-copy-match-assess');
   show('btn-screenshot');
   show('btn-present');
   hide('viewer-serve-section');
@@ -1631,6 +2076,7 @@ function openFullMatch(){
   momWrap.style.cssText='';
   momWrap.innerHTML='';
 
+  renderMatchAssessment(sets);
   renderViewerVisualsFullMatch(sets,myName,oppName);
   showScreen('viewer');
 }
@@ -1706,47 +2152,28 @@ function renderFullMatchTimeline(sets,el,CELL,GAP){
         });
       }
 
-      // Annotation row (⚠️/⭐️) — show for all rows
+      // Build icon sets for per-cell overlays
       var oppKey=teamKey==='my'?'opp':'my';
-      var warnRuns=longRunsFromPips(pips,teamKey,oppKey,3);
-      var starRuns=longRunsFromPips(pips,teamKey,teamKey,5);
+      var warnStarts2={},starStarts2={};
+      longRunsFromPips(pips,teamKey,oppKey,3).forEach(function(r){warnStarts2[r.start]=true;});
+      longRunsFromPips(pips,teamKey,teamKey,5).forEach(function(r){starStarts2[r.start]=true;});
+      var hasAnn2=Object.keys(warnStarts2).length||Object.keys(starStarts2).length;
 
       var setRow=document.createElement('div');
       setRow.style.cssText='margin-bottom:6px';
 
-      // Set label + annotation row combined
+      // Set label row
       var headerRow=document.createElement('div');
       headerRow.style.cssText='display:flex;align-items:center;gap:6px;margin-bottom:2px;min-height:16px';
       var setLbl=document.createElement('span');
       setLbl.style.cssText='font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;flex-shrink:0;width:30px';
       setLbl.textContent='Set '+(si+1);
       headerRow.appendChild(setLbl);
-
-      // Annotation overlay positioned over the grid
-      if(warnRuns.length||starRuns.length){
-        var annWrap=document.createElement('div');
-        annWrap.style.cssText='position:relative;flex:1;height:16px';
-        warnRuns.forEach(function(r){
-          var leftPx=r.start*(CELL+GAP);
-          var widthPx=(r.end-r.start+1)*CELL+(r.end-r.start)*GAP;
-          var ann=document.createElement('div');
-          ann.style.cssText='position:absolute;left:'+leftPx+'px;width:'+widthPx+'px;text-align:center;font-size:10px;line-height:16px';
-          ann.textContent='⚠️';annWrap.appendChild(ann);
-        });
-        starRuns.forEach(function(r){
-          var leftPx=r.start*(CELL+GAP);
-          var widthPx=(r.end-r.start+1)*CELL+(r.end-r.start)*GAP;
-          var ann=document.createElement('div');
-          ann.style.cssText='position:absolute;left:'+leftPx+'px;width:'+widthPx+'px;text-align:center;font-size:10px;line-height:16px';
-          ann.textContent='⭐️';annWrap.appendChild(ann);
-        });
-        headerRow.appendChild(annWrap);
-      }
       setRow.appendChild(headerRow);
 
-      // Pip grid
+      // Pip grid — icons overlaid per-cell
       var grid=document.createElement('div');
-      grid.style.cssText='display:flex;flex-wrap:wrap;gap:'+GAP+'px;margin-left:36px'; // 36px = setLbl width + gap
+      grid.style.cssText='display:flex;flex-wrap:wrap;gap:'+GAP+'px;margin-left:36px'+(hasAnn2?';padding-top:16px':''); // 36px = setLbl width + gap
 
       // First-server marker
       var firstMarker=-1;
@@ -1757,6 +2184,16 @@ function renderFullMatchTimeline(sets,el,CELL,GAP){
       }
 
       pips.forEach(function(pip,idx){
+        var icon2=warnStarts2[idx]?'⚠️':(starStarts2[idx]?'⭐️':null);
+        var wrapper2;
+        if(icon2){
+          wrapper2=document.createElement('div');
+          wrapper2.style.cssText='position:relative;flex-shrink:0;width:'+CELL+'px';
+          var iconEl2=document.createElement('div');
+          iconEl2.style.cssText='position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:10px;line-height:14px;white-space:nowrap;pointer-events:none';
+          iconEl2.textContent=icon2;
+          wrapper2.appendChild(iconEl2);
+        }
         var cell=document.createElement('div');
         cell.style.cssText='width:'+CELL+'px;height:'+CELL+'px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;flex-shrink:0';
         if(pip.scorer===teamKey){
@@ -1769,7 +2206,8 @@ function renderFullMatchTimeline(sets,el,CELL,GAP){
           if(letter){cell.style.color='#666';cell.style.fontSize='8px';cell.textContent=letter;}
         }
         if(idx===firstMarker)cell.style.boxShadow='0 0 0 2px #fff';
-        grid.appendChild(cell);
+        if(wrapper2){wrapper2.appendChild(cell);grid.appendChild(wrapper2);}
+        else grid.appendChild(cell);
       });
       setRow.appendChild(grid);
       section.appendChild(setRow);
@@ -1873,6 +2311,7 @@ function closeViewer(){
   vCopySet=null;
   hide('btn-copy-set');
   hide('btn-copy-match');
+  hide('btn-copy-match-assess');
   hide('btn-screenshot');
   hide('btn-present');
   // Restore momentum wrap to default single-chart state
@@ -1940,32 +2379,8 @@ function confirmNewMatch(){S.savedSets=[];hide('saved-area');document.getElement
 
 function copyMatchTSV(){
   if(!S.savedSets.length){showToast('No sets to copy');return;}
-  var T='\t';
-  var lines=S.savedSets.map(function(s){
-    var my=s.myStats,opp=s.oppStats;
-    var myEarned=my.attack+my.block+my.serve;
-    var oppEarned=opp.attack+opp.block+opp.serve;
-    var myErrTotal=ERRORS.reduce(function(a,c){return a+my[c];},0);
-    var oppErrTotal=ERRORS.reduce(function(a,c){return a+opp[c];},0);
-    return[
-      s.firstServer||'',s.setNum,
-      my.total,myEarned,my.attack,my.block,my.serve,
-      myErrTotal,my['atk-net'],my['atk-out'],my['srv-net'],my['srv-out'],my.other,
-      s.myRuns.join(','),
-      opp.total,oppEarned,opp.attack,opp.block,opp.serve,
-      oppErrTotal,opp['atk-net'],opp['atk-out'],opp['srv-net'],opp['srv-out'],opp.other,
-      s.oppRuns.join(','),
-      (s.myFailedSideouts||[]).join(','),
-      (s.oppFailedSideouts||[]).join(',')
-    ].join(T);
-  });
-  var text=lines.join('\n');
-  navigator.clipboard.writeText(text).then(function(){
-    var btn=document.getElementById('btn-copy-match');
-    var orig=btn.textContent;
-    btn.textContent='Copied!';btn.style.color='#7EB8FF';btn.style.borderColor='#378ADD';
-    setTimeout(function(){btn.textContent=orig;btn.style.color='';btn.style.borderColor='';},2000);
-  }).catch(function(){showToast('Copy failed — try a different browser');});
+  var text=S.savedSets.map(setRowWithAssessment).join('\n');
+  copyToClipboard(text,'btn-copy-match');
 }
 function askImport(){
   hide('reset-confirm');hide('newmatch-confirm');
@@ -2002,11 +2417,17 @@ function importMatch(){
     myStats['atk-net']=parsed.myAtkNet;myStats['atk-out']=parsed.myAtkOut;
     myStats['srv-net']=parsed.mySrvNet;myStats['srv-out']=parsed.mySrvOut;
     myStats.other=parsed.myOther;myStats.total=parsed.myTotal;
+    // If no subcategory detail, fall back to total in 'other'
+    var mySubTotal=parsed.myAtkNet+parsed.myAtkOut+parsed.mySrvNet+parsed.mySrvOut+parsed.myOther;
+    if(mySubTotal===0&&parsed.myErrTotal>0)myStats.other=parsed.myErrTotal;
+
     var oppStats=freshStats();
     oppStats.attack=parsed.oppAttack;oppStats.block=parsed.oppBlock;oppStats.serve=parsed.oppServe;
     oppStats['atk-net']=parsed.oppAtkNet;oppStats['atk-out']=parsed.oppAtkOut;
     oppStats['srv-net']=parsed.oppSrvNet;oppStats['srv-out']=parsed.oppSrvOut;
     oppStats.other=parsed.oppOther;oppStats.total=parsed.oppTotal;
+    var oppSubTotal=parsed.oppAtkNet+parsed.oppAtkOut+parsed.oppSrvNet+parsed.oppSrvOut+parsed.oppOther;
+    if(oppSubTotal===0&&parsed.oppErrTotal>0)oppStats.other=parsed.oppErrTotal;
 
     // Determine finalRunTeam from run array lengths + firstServer
     var fs=parsed.firstServer;
@@ -2069,43 +2490,32 @@ function parseTSVRow(raw){
     return v.split(',').map(function(x){return x.trim();}).filter(Boolean);
   }
   var fs=cols[0].trim();
-  var myAtkNet=int(cols[8]), myAtkOut=int(cols[9]), mySrvNet=int(cols[10]), mySrvOut=int(cols[11]), myOther=int(cols[12]);
-  var oppAtkNet=int(cols[20]), oppAtkOut=int(cols[21]), oppSrvNet=int(cols[22]), oppSrvOut=int(cols[23]), oppOther=int(cols[24]);
-  // Sparse formats (e.g. older sheet exports) only track the error total (col 7 / col 19),
-  // not the subcategory breakdown. When all five subcategories are 0 but the total column
-  // has a value, fall back to dumping the whole total into "other" so stats/butterfly
-  // charts still show the correct error count, just without the breakdown. Never triggers
-  // when subcategory data is actually present.
-  if(myAtkNet+myAtkOut+mySrvNet+mySrvOut+myOther===0){
-    var myErrTotal=int(cols[7]);
-    if(myErrTotal!==0) myOther=myErrTotal;
-  }
-  if(oppAtkNet+oppAtkOut+oppSrvNet+oppSrvOut+oppOther===0){
-    var oppErrTotal=int(cols[19]);
-    if(oppErrTotal!==0) oppOther=oppErrTotal;
-  }
+  var myErrTotal=int(cols[7]);
+  var oppErrTotal=int(cols[19]);
   return{
     firstServer: (fs==='my'||fs==='opp')?fs:null,
     setNum:    int(cols[1]),
     myTotal:   int(cols[2]),
+    myErrTotal: myErrTotal,
     myAttack:  int(cols[4]),
     myBlock:   int(cols[5]),
     myServe:   int(cols[6]),
-    myAtkNet:  myAtkNet,
-    myAtkOut:  myAtkOut,
-    mySrvNet:  mySrvNet,
-    mySrvOut:  mySrvOut,
-    myOther:   myOther,
+    myAtkNet:  int(cols[8]),
+    myAtkOut:  int(cols[9]),
+    mySrvNet:  int(cols[10]),
+    mySrvOut:  int(cols[11]),
+    myOther:   int(cols[12]),
     myRuns:    runs(cols[13]),
     oppTotal:  int(cols[14]),
+    oppErrTotal: oppErrTotal,
     oppAttack: int(cols[16]),
     oppBlock:  int(cols[17]),
     oppServe:  int(cols[18]),
-    oppAtkNet: oppAtkNet,
-    oppAtkOut: oppAtkOut,
-    oppSrvNet: oppSrvNet,
-    oppSrvOut: oppSrvOut,
-    oppOther:  oppOther,
+    oppAtkNet: int(cols[20]),
+    oppAtkOut: int(cols[21]),
+    oppSrvNet: int(cols[22]),
+    oppSrvOut: int(cols[23]),
+    oppOther:  int(cols[24]),
     oppRuns:   runs(cols[25]),
     // Optional cols 26 & 27 — failed sideout letter codes
     myFailedSideouts:  cols.length>26?letters(cols[26]):[],
@@ -2189,13 +2599,15 @@ function renderSavedList(){
   // Permanent "Full Match" entry at top
   var fm=document.createElement('div');
   fm.className='set-card full-match-card';
-  fm.innerHTML='<div><div class="set-card-num">Full Match</div><div class="set-card-score">All '+(S.savedSets.length)+' set'+(S.savedSets.length===1?'':'s')+' · aggregated stats</div></div><div class="set-card-arrow">›</div>';
+  var fmSw=0,fmSl=0;S.savedSets.forEach(function(s){if(s.myTotal>s.oppTotal)fmSw++;else if(s.oppTotal>s.myTotal)fmSl++;});
+  var fmLabel=KSVAssess.assessMatch(S.savedSets.map(function(s){return KSVAssess.setFromTsv(setCols(s));})).label;
+  fm.innerHTML='<div><div class="set-card-num">Full Match</div><div class="set-card-score">'+fmLabel+' · '+fmSw+'–'+fmSl+' · '+(S.savedSets.length)+' set'+(S.savedSets.length===1?'':'s')+'</div></div><div class="set-card-arrow">›</div>';
   fm.addEventListener('click',openFullMatch);
   el.appendChild(fm);
   // Individual sets
   S.savedSets.forEach(function(s,idx){
     var d=document.createElement('div');d.className='set-card';
-    d.innerHTML='<div><div class="set-card-num">Set '+s.setNum+'</div><div class="set-card-score">'+s.myName+' <strong>'+s.myTotal+'</strong> – <strong>'+s.oppTotal+'</strong> '+s.oppName+'</div></div><div class="set-card-arrow">›</div>';
+    d.innerHTML='<div><div class="set-card-num">Set '+s.setNum+'</div><div class="set-card-score">'+s.myName+' <strong>'+s.myTotal+'</strong> – <strong>'+s.oppTotal+'</strong> '+s.oppName+'</div><div class="set-card-score" style="margin-top:2px">'+setAssessView(s).label+'</div></div><div class="set-card-arrow">›</div>';
     d.addEventListener('click',function(){openViewer(idx);});el.appendChild(d);
   });
 }
@@ -2230,6 +2642,9 @@ function showToast(msg){clearTimeout(toastTimer);var el=document.getElementById(
 // Scroll indicators
 attachButtons();
 
+window.addEventListener('resize',adjustFixedHeaderOffset);
+adjustFixedHeaderOffset();
+
 // ── URL hash import: #/import?my=<enc>&opp=<enc>&data=<enc> ──
 (function(){
   if(!/^#\/import\?/.test(location.hash))return;
@@ -2245,6 +2660,7 @@ attachButtons();
     importMatch();
     if(S.savedSets.length){
       openFullMatch();
+      openPresent();
     }
   }catch(e){console.warn('URL import failed:',e);}
 })();
